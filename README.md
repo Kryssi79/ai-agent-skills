@@ -12,6 +12,11 @@ usable with Hermes, Claude Code and other agents that read markdown skill files.
   table (`references/Key_codes.md`) and a config-driven Tkinter GUI recipe
   (native color emoji, per-button XML parameters).
 
+- `skills/samsung-smart-tv` — Control Samsung TVs via SmartThings (OAuth app +
+  device control): one-time OAuth app provisioning via a headless setup script,
+  token persistence in a local `.env`, SmartThings device-command guidance;
+  companion to the LAN remote-control skill.
+
 ## Use with Hermes
 
 Subscribe with:
