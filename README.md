@@ -17,6 +17,18 @@ usable with Hermes, Claude Code and other agents that read markdown skill files.
   token persistence in a local `.env`, SmartThings device-command guidance;
   companion to the LAN remote-control skill.
 
+- `skills/rising-world-sandbox-game` — Rising World (Unity version) game
+  context: engine, version history, update timeline, and authoritative sources.
+  Umbrella skill for the two Rising World sub-skills, nested as sub-folders
+  (Hermes indexes them recursively as standalone skills).
+  - `rising-world-community-wiki` — Create and maintain the German Rising
+    World community MediaWiki (wiki.rising-world.net): editing workflow, image /
+    table maintenance, article naming, markup tags, and version templates.
+  - `rising-world-plugin-erstellung` — Build custom Rising World plugins in
+    Java and communicate with the game over its Plugin API (Unity 6000.3.22,
+    JDK 25 LTS): SDK setup, plugin.yml, events, chat commands, and dynamic
+    compilation.
+
 ## Use with Hermes
 
 Subscribe with:
