@@ -132,6 +132,50 @@ public class MyPluginClass extends Plugin implements Listener
 }
 ```
 
+## AssetBundles: Assets aus Unity in die Welt bringen
+
+Unity-Seite — AssetBundles erstellen (Wiki:
+https://wiki.rising-world.net/Plugin-Erstellung/Unity/AssetBundles_Erstellung):
+
+- **Exakt die gleiche Unity-Version wie das Spiel** verwenden (aktuell
+  Unity 6000.3.22); Projekt-Template **High Definition 3D (HDRP)** — die
+  Render-Pipeline des Spiels ist HDRP, alle Materialien/Shader müssen
+  HDRP-kompatibel sein.
+- `PluginSDK.unitypackage` aus dem Spielverzeichnis `Data/SDK/` importieren
+  (`Assets > Import Package > Custom Package...`, alle Einträge auswählen,
+  im Dialog „Fix Layers“ mit „Fix now“ bestätigen).
+- Jeder Unterordner unter `Assets/AssetBundles/` ergibt beim Build ein eigenes
+  AssetBundle; das Menü `PluginSDK > Build Asset Bundles` erzeugt sie im
+  Projekt-Ordner `Build/`.
+- Skripte sind in Bundles **nicht** unterstützt (das Spiel nutzt IL2CPP und
+  kann zur Laufzeit keine neuen Assemblies laden); Modelle und Texturen kann
+  die API auch direkt von der Festplatte laden. Große AssetBundles vermeiden
+  (Server-Datenmenge).
+
+Java-Seite — Arbeiten mit AssetBundle (Wiki:
+https://wiki.rising-world.net/Plugin-Erstellung/Java/Arbeiten_mit_AssetBundle):
+
+```java
+// AssetBundle aus dem Plugin-Ordner laden (Plugin.getPath() = Plugin-Verzeichnis)
+AssetBundle bundle = AssetBundle.loadFromFile(getPath() + "/assets/MyBundle.bundle");
+
+// Alle Asset-Namen aus dem Bundle auflisten
+String[] names = bundle.getAllAssetNames();
+
+// Prefab aus dem Bundle laden, in der Welt platzieren und an den Spieler hängen
+PrefabAsset asset = PrefabAsset.loadFromAssetBundle(bundle, "MyPrefab.prefab");
+Prefab prefab = new Prefab(asset);
+prefab.setLayer(Layer.DEFAULT);                 // bestimmt die Kollision mit dem Spieler
+prefab.setLocalPosition(player.getPosition());
+player.addGameObject(prefab);                   // für diesen Spieler sichtbar
+```
+
+Die Asset-Klassen (`AssetBundle`, `PrefabAsset`, `ModelAsset`, `TextureAsset`,
+`SoundAsset`, …) sind im Paket `net.risingworld.api.assets` dokumentiert:
+https://javadoc.rising-world.net/latest/net/risingworld/api/assets/package-summary.html
+— die vollständige JavaDoc-Übersicht liegt in `references/javadoc.md` dieses
+Skills.
+
 ## plugin.yml — Pflicht-Definitionsdatei
 
 - Ort: **`src/resources/plugin.yml`** — der resources-Ordner wird beim
@@ -189,6 +233,8 @@ Wiki; RW-Forum-Thread „Plugin Remote debuggen“, 13433).
 - Forum: „Create a Plugin“ (4757), „Plugin-Template mit Gradle“ (12511),
   „Plugin Remote-Debuggen“ (13433), API-Changelog 0.9.3 (15504)
 - Beispiel-Plugin der Community: QuickCopyPaste (Foxnyu)
+- Referenzen dieses Skills: `references/javadoc.md` (JavaDoc-Übersicht der
+  Plugin-API mit „Siehe auch“-Links am Ende)
 
 Hinweis zur Lizenz: Wiki-Texte und Code-Beispiele stammen von
 rising-world.net und stehen dort unter „Creative Commons
