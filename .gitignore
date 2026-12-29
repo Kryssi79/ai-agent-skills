@@ -1,0 +1,4 @@
+# Entpacktes Javadoc aus javadoc.zip — wird nicht mit GitHub committet.
+# Frisch entpacken, damit es zum Spielstand ist:
+#   unzip -o <skill>/references/javadoc.zip -d <skill>/references/javadoc/
+skills/rising-world-sandbox-game/rising-world-plugin-erstellung/references/javadoc/

@@ -50,6 +50,12 @@ Build-Pfad einbindet, greift immer automatisch auf die neueste API der
 installierten Spiel-Version zu. Online-Javadoc:
 https://javadoc.rising-world.net/latest/net/risingworld/api/package-summary.html
 
+Die bei diesem Skill abgelegte Referenz `references/javadoc.md` ist der
+**vollständige Index aller 25 Java-Pakete und 477 Klassen** der Plugin-API —
+je Klasse mit Typ, Beschreibung und Online-Link. Wer schnell nachschlagen
+will, welche Klasse existiert und in welchem Paket sie liegt, schlägt hier
+nach (ohne das Javadoc lokal entpacken zu müssen).
+
 Eclipse-Schritte (Beispiel-IDE):
 
 1. JDK aus dem Spielverzeichnis einbinden (`...\RisingWorld_Data\Java\JDK`
@@ -173,8 +179,8 @@ player.addGameObject(prefab);                   // für diesen Spieler sichtbar
 Die Asset-Klassen (`AssetBundle`, `PrefabAsset`, `ModelAsset`, `TextureAsset`,
 `SoundAsset`, …) sind im Paket `net.risingworld.api.assets` dokumentiert:
 https://javadoc.rising-world.net/latest/net/risingworld/api/assets/package-summary.html
-— die vollständige JavaDoc-Übersicht liegt in `references/javadoc.md` dieses
-Skills.
+— die vollständige Package-/Klassen-Übersicht der gesamten API liegt in
+`references/javadoc.md` dieses Skills (alle 25 Pakete, 477 Klassen).
 
 ## plugin.yml — Pflicht-Definitionsdatei
 
@@ -233,8 +239,10 @@ Wiki; RW-Forum-Thread „Plugin Remote debuggen“, 13433).
 - Forum: „Create a Plugin“ (4757), „Plugin-Template mit Gradle“ (12511),
   „Plugin Remote-Debuggen“ (13433), API-Changelog 0.9.3 (15504)
 - Beispiel-Plugin der Community: QuickCopyPaste (Foxnyu)
-- Referenzen dieses Skills: `references/javadoc.md` (JavaDoc-Übersicht der
-  Plugin-API mit „Siehe auch“-Links am Ende)
+- Referenzen dieses Skills: `references/javadoc.md` — **vollständige Liste
+  aller 25 Java-Pakete und 477 Klassen** der Plugin-API (je Klasse: Typ,
+  Beschreibung, Online-Link) zum schnellen Nachschlagen „welche Klasse
+  existiert und in welchem Paket liegt“; mit „Siehe auch“-Links am Ende
 
 Hinweis zur Lizenz: Wiki-Texte und Code-Beispiele stammen von
 rising-world.net und stehen dort unter „Creative Commons
