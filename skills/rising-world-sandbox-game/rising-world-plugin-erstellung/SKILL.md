@@ -182,6 +182,21 @@ https://javadoc.rising-world.net/latest/net/risingworld/api/assets/package-summa
 — die vollständige Package-/Klassen-Übersicht der gesamten API liegt in
 `references/javadoc.md` dieses Skills (alle 25 Pakete, 477 Klassen).
 
+### AssetBundles mit KI-Agenten erstellen
+
+KI-Agenten können Unity steuern, um AssetBundles zu bauen. Wichtigste
+Werkzeuge:
+
+- [Unity-Technologies/unity-agent-plugin](https://github.com/Unity-Technologies/unity-agent-plugin): offizielle Unity-Agent-Skills, inkl. `unity-cli`/`unity-pipeline` (Unity per Kommandozeile/Editor steuern).
+- [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp): MCP-Server zwischen KI und Unity-Editor (Assets, Scenes, Builds); braucht Unity 2021.3+ und Python 3.10+ (`uv`).
+- [m4bwav/unity-agent](https://github.com/m4bwav/unity-agent): Unity per CLI, Batchmode oder MCP-Brücke steuern.
+- [hatayama/unity-cli-loop](https://github.com/hatayama/unity-cli-loop): KI steuert den Unity-Editor (Batch/Play Mode, windowless).
+- [dyCuong03/unity-agent-team](https://github.com/dyCuong03/unity-agent-team): YooAsset-Bundle-Automation — andere Framework-Route, nicht das Rising-World-PluginSDK.
+
+Alle brauchen eine laufende Unity-Instanz mit importiertem
+`PluginSDK.unitypackage`; sie automatisieren den Rising-World-Build
+(`PluginSDK > Build Asset Bundles` / Batchmode), ersetzen ihn aber nicht.
+
 ## plugin.yml — Pflicht-Definitionsdatei
 
 - Ort: **`src/resources/plugin.yml`** — der resources-Ordner wird beim
